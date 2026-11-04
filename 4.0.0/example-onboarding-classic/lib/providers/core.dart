@@ -28,6 +28,9 @@ void launchInitSession(void Function(VoidCallback fn) setState, ValueNotifier<St
       if (r.finishStatus == SdkFinishStatus.STATUS_ERROR) {
         message.value = r.errorDiagnostic.replaceAll('_', ' ');
       }
+      if (r.finishStatus == SdkFinishStatus.STATUS_OK) {
+        message.value = "";
+      }
     });
   }).catchError((e) {
     setState(() {
@@ -49,6 +52,9 @@ void launchInitOperation(void Function(VoidCallback fn) setState, ValueNotifier<
       if (r.finishStatus == SdkFinishStatus.STATUS_ERROR) {
         message.value = r.errorDiagnostic.replaceAll('_', ' ');
       }
+      if (r.finishStatus == SdkFinishStatus.STATUS_OK) {
+        message.value = "";
+      }
     });
   })
   .catchError((e) {
@@ -62,22 +68,24 @@ void launchCloseSession(
     void Function(VoidCallback fn) setState,
     ValueNotifier<String> message,
     ValueNotifier<SelphIDResult?> selphidResult,
-    ValueNotifier<Uint8List?> bestImage) async
+    ValueNotifier<Uint8List?> bestImage,
+    ValueNotifier<String> flow) async
 {
   CoreWidget().closeSession(SdkOperationEvent.SUCCESS)
   .then((res) {
     if (kDebugMode) {
       print("launchCloseSession r: $res");
-      setState(() {
-        message.value       = "";
-        selphidResult.value = null;
-        bestImage.value     = null;
-      });
+    }
+    setState(() {
+      message.value       = "";
+      selphidResult.value = null;
+      bestImage.value     = null;
+      flow.value          = "";
+    });
 
-      if (channel != null) {
-        channel?.setMessageHandler(null);
-        channel = null;
-      }
+    if (channel != null) {
+      channel?.setMessageHandler(null);
+      channel = null;
     }
   }).catchError((e) {
     setState(() {

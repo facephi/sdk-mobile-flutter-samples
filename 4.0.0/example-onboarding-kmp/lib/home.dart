@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:example/models/selphi_face_widget.dart';
 import 'package:example/models/selphid_result.dart';
 import 'package:example/models/selphid_widget.dart';
 import 'package:example/providers/core.dart';
@@ -10,6 +11,7 @@ import 'package:example/widgets/home_hero.dart';
 import 'package:example/widgets/menu_divider.dart';
 import 'package:example/widgets/menu_tile.dart';
 import 'package:example/widgets/section_title.dart';
+import 'package:example/widgets/selphi_config_sheet.dart';
 import 'package:example/widgets/selphi_image.dart';
 import 'package:example/widgets/selphid_config_sheet.dart';
 import 'package:example/widgets/selphid_image.dart';
@@ -18,6 +20,7 @@ import 'package:example/widgets/status_banner.dart';
 import 'package:example/widgets/surface_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fphi_sdkmobile_selphi/fphi_sdkmobile_selphi_configuration.dart';
 import 'package:fphi_sdkmobile_selphid/fphi_sdkmobile_selphid_configuration.dart';
 import 'models/flows_result.dart';
 
@@ -37,6 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
   final ValueNotifier<String> _message                = ValueNotifier("");
   final ValueNotifier<List<FlowsResult>?> _flows      = ValueNotifier(null);
   final ValueNotifier<String> _flow                   = ValueNotifier("");
+  final SelphiFaceConfiguration _selphiConfig         = SelphiFaceWidget().createStandardConfiguration();
   final SelphIDConfiguration _selphidConfig           = SelphIDWidget().createStandardConfiguration();
 
   @override
@@ -113,7 +117,11 @@ class _MyHomePageState extends State<MyHomePage> {
             title: 'Selphi',
             subtitle: 'Captura facial y prueba de vida',
             done: _bestImage.value != null,
-            onTap: () => launchSelphiAuthenticate(setState, _message, _bestImage),
+            onTap: () => launchSelphiAuthenticate(setState, _message, _bestImage, _selphiConfig),
+            onLongPress: () {
+              HapticFeedback.mediumImpact();
+              showSelphiConfigSheet(context, _selphiConfig);
+            },
           ),
           const SizedBox(height: 12),
           ActionCard(

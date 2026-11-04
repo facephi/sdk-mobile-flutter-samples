@@ -8,10 +8,6 @@ class SelphIDResult
   final String errorDiagnostic;
   final String? errorMessage;
   final String? errorCode;
-  final String rawBackDocument;
-  final String rawFrontDocument;
-  final String fingerprintImage;
-  final String signatureImage;
   final String tokenRawBackDocument;
   final String tokenRawFrontDocument;
   final String tokenFrontDocument;
@@ -20,14 +16,16 @@ class SelphIDResult
   final String documentData;
   final String tokenOCR;
   final String documentCaptured;
+  final String? signatureImage;
+  final String? rawBackDocument;
+  final String? rawFrontDocument;
+  final String? fingerprintImage;
+  final String? statistics;
+  final String? frontDocumentImage;
+  final String? backDocumentImage;
+  final String? faceImage;
   final double matchingSidesScore;
-  String? statistics;
-  String? frontDocumentImage;
-  String? backDocumentImage;
-  String? faceImage;
-  List? encodedDataImages;
-  List? tokenEncodedDataImages;
-
+  
   SelphIDResult({
     required this.finishStatus,
     required this.finishStatusDescription,
@@ -51,8 +49,6 @@ class SelphIDResult
     required this.documentCaptured,
     required this.statistics,
     required this.matchingSidesScore,
-    required this.encodedDataImages,
-    required this.tokenEncodedDataImages
   });
 
   Map<String, dynamic> toMap() {
@@ -79,8 +75,6 @@ class SelphIDResult
       'documentCaptured': documentCaptured,
       'statistics': statistics,
       'matchingSidesScore': matchingSidesScore,
-      'encodedDataImages': encodedDataImages,
-      'tokenEncodedDataImages': tokenEncodedDataImages
     };
   }
 
@@ -107,9 +101,7 @@ class SelphIDResult
       tokenOCR: map['tokenOCR'] ?? "",
       documentCaptured: map['documentCaptured'] ?? "",
       statistics: map['statistics'] ?? "",
-      matchingSidesScore: (map['matchingSidesScore'] as num?)?.toDouble() ?? 0.0,
-      encodedDataImages: map['encodedDataImages'] is List ? List.from(map['encodedDataImages']) : null,
-      tokenEncodedDataImages: map['tokenEncodedDataImages'] is List ? List.from(map['tokenEncodedDataImages']) : null,
+      matchingSidesScore: map['matchingSidesScore'] ?? 0.00,
     );
   }
 

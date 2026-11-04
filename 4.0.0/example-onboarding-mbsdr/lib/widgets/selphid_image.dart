@@ -1,43 +1,46 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'custom_label.dart';
 
-class SelphIDImage extends StatelessWidget
-{
-  const SelphIDImage(this._text, this._image, this._heightPercentage, this._widthPercentage, {super.key});
+class SelphIDImage extends StatelessWidget {
+  const SelphIDImage(this.label, this.image, {super.key, this.portrait = false});
 
-  final String _text;
-  final String? _image;
-  final double _heightPercentage;
-  final double _widthPercentage;
+  final String label;
+  final String? image;
+  final bool portrait;
 
   @override
-  Widget build(BuildContext context)
-  {
+  Widget build(BuildContext context) {
+    final bytes = _decode(image);
+    if (bytes == null) return const SizedBox.shrink();
+
+    final scheme = Theme.of(context).colorScheme;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomLabel(text: _text, color: Color(0xff2196f3)),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(
-              height: MediaQuery.of(context).size.height * _heightPercentage,
-              width: MediaQuery.of(context).size.width * _widthPercentage,
-              child: Container(
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    fit: BoxFit.contain,
-                    image: MemoryImage(base64Decode(_image!)),
-                  ),
-                  borderRadius: const BorderRadius.all(Radius.circular(8.0)),
-                  color: Colors.grey[200],
-                ),
-              ),
-            )
-          ],
+        Text(label, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 10),
+        AspectRatio(
+          aspectRatio: portrait ? 1 : 1.58,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: scheme.primary.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: scheme.outline.withValues(alpha: 0.28)),
+              image: DecorationImage(fit: BoxFit.contain, image: MemoryImage(bytes)),
+            ),
+          ),
         ),
       ],
     );
+  }
+
+  Uint8List? _decode(String? value) {
+    if (value == null || value.trim().isEmpty) return null;
+    try {
+      return base64Decode(value);
+    } catch (_) {
+      return null;
+    }
   }
 }

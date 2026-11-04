@@ -38,13 +38,17 @@ class CoreWidget
 
   Future initOperation() async
   {
-    dynamic r = await FphiSdkmobileCore().initOperation(widgetConfigurationJSON: TrackingConfiguration(mCustomerId: customerId, mType: TrackingOperationType.ONBOARDING),);
+    dynamic r = await FphiSdkmobileCore().initOperation(
+      widgetConfigurationJSON: TrackingConfiguration(mCustomerId: customerId, mType: TrackingOperationType.ONBOARDING),
+    );
     return r;
   }
 
   Future initFlow(String flow) async
   {
-    dynamic r = await FphiSdkmobileCore().initFlow(widgetConfigurationJSON: FlowConfiguration(mCustomerId: customerId, mFlow: flow));
+    dynamic r = await FphiSdkmobileCore().initFlow(
+        widgetConfigurationJSON: FlowConfiguration(mCustomerId: customerId, mFlow: flow)
+    );
     return r;
   }
 

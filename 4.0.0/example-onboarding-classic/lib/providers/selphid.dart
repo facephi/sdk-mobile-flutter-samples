@@ -2,13 +2,15 @@ import 'package:example/models/selphid_result.dart';
 import 'package:example/models/selphid_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fphi_sdkmobile_core/fphi_sdkmobile_core_finish_status.dart';
+import 'package:fphi_sdkmobile_selphid_classic/fphi_sdkmobile_selphid_configuration.dart';
 
 void launchSelphIDCapture(
     void Function(VoidCallback fn) setState,
     ValueNotifier<String> message,
-    ValueNotifier<SelphIDResult?> selphidResult) async
+    ValueNotifier<SelphIDResult?> selphidResult,
+    SelphIDConfiguration configuration) async
 {
-  SelphIDWidget().launchSelphIDCapture()
+  SelphIDWidget().launchSelphIDCapture(configuration)
   .then((res) {
     SelphIDResult r = SelphIDResult.fromMap(res);
     setState(()

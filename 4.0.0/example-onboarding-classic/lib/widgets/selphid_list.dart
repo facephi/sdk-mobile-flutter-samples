@@ -1,48 +1,60 @@
 import 'package:flutter/material.dart';
-import 'custom_label.dart';
 
-class SelphIDList extends StatelessWidget
+Future<void> showDocumentDataSheet(BuildContext context, Map<String, dynamic> data)
 {
-  const SelphIDList(this._map, this._heightScreenPercentage, this._widthScreenPercentage, {super.key});
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+    builder: (sheetContext)
+    {
+      final ColorScheme scheme  = Theme.of(sheetContext).colorScheme;
+      final double height       = MediaQuery.sizeOf(sheetContext).height * 0.6;
+      final List<String> keys   = data.keys.toList();
 
-  final Map<String, dynamic>? _map;
-  final double _heightScreenPercentage;
-  final double _widthScreenPercentage;
-
-  @override
-  Widget build(BuildContext context)
-  {
-    return Visibility(
-      visible: _map != null,
-      child: Column(
-        children: [
-          const CustomLabel(text: "Data", color: Color(0xff2196f3)),
-          Container(
-            decoration: const BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(8.0))),
-            child: Column(
-              children: <Widget>[
-                if (_map != null && _map!.length > 1)
-                  SizedBox(
-                    height: MediaQuery.of(context).size.height * _heightScreenPercentage,
-                    width: MediaQuery.of(context).size.width * _widthScreenPercentage,
-                    child: ListView.builder(
-                      itemCount: _map!.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        String key = _map!.keys.elementAt(index);
-                        return Column(
-                          children: <Widget>[
-                            ListTile(title: Text(key), subtitle: Text("${_map![key]}")),
-                            const Divider(height: 2.0),
-                          ],
+      return SizedBox(
+        height: height,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: scheme.outline.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(2))
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Text('Datos del documento', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            ),
+            Expanded(
+              child: keys.isEmpty
+                  ? const Center(child: Text('No hay datos'))
+                  : ListView.separated(
+                      padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + MediaQuery.paddingOf(sheetContext).bottom),
+                      itemCount: keys.length,
+                      separatorBuilder: (_, __) => Divider(height: 1, color: scheme.outline.withValues(alpha: 0.2)),
+                      itemBuilder: (context, index) {
+                        final key = keys[index];
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(key, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.55))),
+                              const SizedBox(height: 2),
+                              Text('${data[key]}', style: Theme.of(context).textTheme.bodyMedium),
+                            ],
+                          ),
                         );
                       },
                     ),
-                  ),
-              ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
+          ],
+        ),
+      );
+    },
+  );
 }

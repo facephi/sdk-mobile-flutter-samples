@@ -8,9 +8,9 @@ import 'package:fphi_sdkmobile_selphid_classic/fphi_sdkmobile_selphid_timeout.da
 /// This sample class calls the Selphi Plugin and launch the native widget. Return the result to the UI
 class SelphIDWidget
 {
-  Future launchSelphIDCapture() async
+  Future launchSelphIDCapture(SelphIDConfiguration configuration) async
   {
-    dynamic r = await FphiSdkmobileSelphid().startSelphIDWidget(resourcesPath: resourcesPathSelphid, widgetConfigurationJSON: createStandardConfiguration());
+    dynamic r = await FphiSdkmobileSelphid().startSelphIDWidget(widgetConfigurationJSON: configuration, resourcesPath: resourcesPathSelphid);
     return r;
   }
 
@@ -18,14 +18,11 @@ class SelphIDWidget
   SelphIDConfiguration createStandardConfiguration() {
     SelphIDConfiguration cfg    = SelphIDConfiguration();
     cfg.documentType            = SelphIDDocumentType.DT_IDCARD; // IDCard, Passport, DriverLic or ForeignCard
-    cfg.fullscreen              = true;
-    cfg.scanMode                = SelphIDScanMode.CAP_MODE_SEARCH;
-    cfg.specificData            = 'AR|<ALL>';
+    cfg.scanMode                = SelphIDScanMode.CAP_MODE_GENERIC;
     cfg.showResultAfterCapture  = true;
     cfg.timeout                 = SelphIDTimeout.T_SHORT;
     cfg.showDiagnostic          = true;
-    cfg.wizardMode              = true;
-    cfg.params                = { 'PromiscuousMode': 'None', 'UseSDKCustomization': 'false'}; // FOR ARG.
+    cfg.jpgQuality              = 95;
     //cfg.videoFilename         = "/storage/self/primary/Download/videoNameSelphid.mp4";
     return cfg;
   }

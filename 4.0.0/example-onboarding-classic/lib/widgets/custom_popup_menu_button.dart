@@ -16,7 +16,7 @@ class CustomPopupMenuBtn extends StatelessWidget {
       onSelected: (String result) {
         if (result == "THEME")
         {
-          widget.notifier.value = widget.mode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+          widget.notifier.value = widget.notifier.value == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
         }
       },
       itemBuilder: (BuildContext context) =>
@@ -26,7 +26,7 @@ class CustomPopupMenuBtn extends StatelessWidget {
           child: ListTile(
             dense: true,
             contentPadding: const EdgeInsets.only(left: 0.0, right: 0.0),
-            leading: Icon(widget.mode == ThemeMode.light ? Icons.dark_mode : Icons.light_mode, size: 17.0),
+            leading: Icon(widget.notifier.value == ThemeMode.light ? Icons.dark_mode : Icons.light_mode, size: 17.0),
             title: const Text('Elegir Theme'),
           ),
         ),

@@ -5,9 +5,9 @@ import 'package:fphi_sdkmobile_selphi/fphi_sdkmobile_selphi.dart';
 /// This sample class calls the Selphi Plugin and launch the native widget. Return the result to the UI
 class SelphiFaceWidget
 {
-  Future launchSelphiAuthenticate() async
+  Future launchSelphiAuthenticate(SelphiFaceConfiguration configuration) async
   {
-    dynamic r = await FphiSdkmobileSelphi().startSelphiFaceWidget(widgetConfigurationJSON: createStandardConfiguration());
+    dynamic r = await FphiSdkmobileSelphi().startSelphiFaceWidget(widgetConfigurationJSON: configuration);
     return r;
   }
 
