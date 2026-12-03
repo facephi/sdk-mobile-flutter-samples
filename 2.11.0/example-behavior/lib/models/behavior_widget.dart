@@ -31,6 +31,10 @@ class BehaviorWidget {
     return WidgetBehavior().clearSessionData();
   }
 
+  Future setAutoLogoutAction() async {
+    return WidgetBehavior().setAutoLogoutAction();
+  }
+
   Future handleTypingEvent(BehaviorEvent event) async {
     return WidgetBehavior().handleTypingEvent(event: event);
   }

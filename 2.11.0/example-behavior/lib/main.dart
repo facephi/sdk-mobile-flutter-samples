@@ -1,9 +1,12 @@
 import 'package:example/dashboard.dart';
 import 'package:example/home.dart';
 import 'package:example/login.dart';
-import 'package:flutter/material.dart';
+import 'package:example/providers/behavior.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  launchListenerBehaviorEvents();
   runApp(MyApp());
 }
 

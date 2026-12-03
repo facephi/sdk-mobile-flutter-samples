@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -29,10 +29,7 @@ class CustomButton extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: Text(
-                  text,
-                  style: const TextStyle(fontSize: 18, color: _blueFp),
-                ),
+                child: Text(text, style: const TextStyle(fontSize: 18, color: _blueFp)),
               )
             : ElevatedButton(
                 onPressed: function,

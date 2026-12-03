@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'dart:convert';
-
 import 'package:example/api/fip360_service.dart';
 import 'package:example/models/behavior_result.dart';
 import 'package:example/models/behavior_widget.dart';
@@ -18,12 +18,14 @@ BehaviorResult _parseResult(dynamic res) {
   throw StateError('Unexpected behavior result: $res');
 }
 
+const Duration _initializeTimeout = Duration(seconds: 10);
+
 String _errorFromResult(BehaviorResult result) {
   if (result.errorMessage != null && result.errorMessage!.isNotEmpty) {
     return result.errorMessage!;
   }
   if (result.errorType.isNotEmpty) {
-    return result.errorType;
+    return result.errorType.replaceAll('_', ' ');
   }
   return 'Unknown error';
 }
@@ -34,17 +36,15 @@ Future<bool> launchInitialize({ErrorCallback? onError}) async {
   }
 
   try {
-    final res = await BehaviorWidget().initialize();
+    final res = await BehaviorWidget().initialize().timeout(_initializeTimeout);
     final BehaviorResult result = _parseResult(res);
     if (kDebugMode) {
       print(result.toMap());
     }
 
     if (result.finishStatus == WidgetBehaviorFinishStatus.statusOk) {
-      final sessionOk = await launchSetSessionId(onError: onError);
-      if (!sessionOk) {
-        return false;
-      }
+      await launchSetSessionId(onError: onError);
+      await launchSetAutoLogoutAction();
       await launchSetPosition('Login', onError: onError);
       return true;
     }
@@ -52,13 +52,17 @@ Future<bool> launchInitialize({ErrorCallback? onError}) async {
     if (result.finishStatus == WidgetBehaviorFinishStatus.statusError) {
       onError?.call(_errorFromResult(result));
     }
+  } on TimeoutException {
+    if (kDebugMode) {
+      print('Error initialize: timeout');
+    }
+    onError?.call('initialize timeout after ${_initializeTimeout.inSeconds}s');
   } catch (error) {
     if (kDebugMode) {
       print('Error initialize: $error');
     }
     onError?.call(error.toString());
   } finally {
-    launchListenerBehaviorEvents();
     if (kDebugMode) {
       print('End initialize...');
     }
@@ -101,6 +105,28 @@ Future<bool> launchSetSessionId({ErrorCallback? onError}) async {
   }
 
   return false;
+}
+
+Future<void> launchSetAutoLogoutAction() async {
+  if (kDebugMode) {
+    print('Starting launchSetAutoLogoutAction...');
+  }
+
+  try {
+    final res = await BehaviorWidget().setAutoLogoutAction();
+    final BehaviorResult result = _parseResult(res);
+    if (kDebugMode) {
+      print(result.toMap());
+    }
+  } catch (error) {
+    if (kDebugMode) {
+      print('Error setAutoLogoutAction: $error');
+    }
+  } finally {
+    if (kDebugMode) {
+      print('End setAutoLogoutAction...');
+    }
+  }
 }
 
 Future<bool> launchSetUserId(String userId, {ErrorCallback? onError}) async {

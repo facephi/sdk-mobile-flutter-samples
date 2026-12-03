@@ -40,7 +40,7 @@ flutter build apk --debug
 
 | Pantalla | Archivo | Behavior |
 |----------|---------|----------|
-| **Login** | `lib/login.dart` | `initialize` → `setSessionId` → `setPosition('Login')`. Al escribir en el input: `handleTypingEvent`. Al hacer Login: `setUserId` + `setPosition('Home')`. |
+| **Login** | `lib/login.dart` | `initialize` (tope 10 s) → `setSessionId` → `setAutoLogoutAction` → `setPosition('Login')`. Al escribir en el input: `handleTypingEvent`. Al hacer Login: `setUserId` + `setPosition('Home')`. |
 | **Home** | `lib/home.dart` | Navegación a Dashboard (`setPosition('Dashboard')`) o Logout (`setPosition('Login')`). |
 | **Dashboard** | `lib/dashboard.dart` | Vuelta a Home o Logout con el mismo patrón de posiciones. |
 
@@ -79,8 +79,10 @@ En el sample, `launchInitialize()` además:
 
 1. Obtiene un `sessionId` vía `Fip360Service` (`POST https://demobank.fip360.com/api/init`; si falla, genera un UUID).
 2. Llama a `setSessionId`.
-3. Llama a `setPosition('Login')`.
-4. Registra el listener `behavior.events.listener`.
+3. Llama a `setAutoLogoutAction`.
+4. Llama a `setPosition('Login')`.
+
+El listener `behavior.events.listener` se registra una sola vez en `main()`, antes de que el SDK pueda emitir.
 
 ### 2. Sesión y usuario
 
@@ -209,6 +211,7 @@ dependencies:
 |--------|------------------|
 | `initialize` | Arranque del widget con licencia |
 | `setSessionId` | Tras `/api/init` o UUID local |
+| `setAutoLogoutAction` | Tras `setSessionId`, en el arranque |
 | `setUserId` | Al pulsar Login |
 | `setPosition` | Login / Home / Dashboard / Logout |
 | `handleTypingEvent` | Input de usuario en Login |
