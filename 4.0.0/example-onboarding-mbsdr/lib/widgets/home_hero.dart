@@ -16,9 +16,9 @@ class HomeHero extends StatelessWidget {
           colors: [Color(0xFF006E80), Color(0xFF00A3B5)],
         ),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        children: const [
           Text('Identidad', style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 13, letterSpacing: 0.4)),
           SizedBox(height: 6),
           Text('Verifica en un momento', style: TextStyle(color: Colors.white, fontSize: 26, height: 1.15)),
