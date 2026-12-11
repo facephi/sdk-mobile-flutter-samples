@@ -1,7 +1,7 @@
 import 'package:example/widgets/custom_button.dart';
 import 'package:example/widgets/custom_label.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models/core_widget.dart';
 import 'models/nfc_widget.dart';
 import 'package:fphi_sdkmobile_core/fphi_sdkmobile_core_finish_status.dart';
@@ -36,15 +36,14 @@ class _MyHomePageState extends State<MyHomePage>
 
   void _launchNfc() async
   {
-    final nfcWidgetResult = await _nfcCallWidget.launchNfc();
-    nfcWidgetResult.fold((l) {
+    final res = await _nfcCallWidget.launchNfc();
+    res.fold((l) {
       setState(() {
         _message = l.toString();
       });
     }, (r) {
-      final nfcResult = r;
       // Manage Plugin process Status
-      switch (nfcResult.finishStatus) {
+      switch (r.finishStatus) {
         case SdkFinishStatus.STATUS_OK: // OK
           setState(() {
             _message = '';
@@ -52,7 +51,7 @@ class _MyHomePageState extends State<MyHomePage>
           break;
         case SdkFinishStatus.STATUS_ERROR: // Error
           setState(() {
-            _message = nfcResult.errorDiagnostic;
+            _message = r.errorDiagnostic.replaceAll("_", " ");
           });
           break;
       }
@@ -61,8 +60,8 @@ class _MyHomePageState extends State<MyHomePage>
 
   void _launchInitOperation() async
   {
-    final trackingWidgetResult = await _coreWidget.initOperation();
-    trackingWidgetResult.fold((l) {
+    final res = await _coreWidget.initOperation();
+    res.fold((l) {
       setState(() {
         _message = l.toString();
       });
@@ -75,8 +74,8 @@ class _MyHomePageState extends State<MyHomePage>
 
   void _launchInitSession() async
   {
-    final coreWidgetResult = await _coreWidget.initSession(); // SUCCESS/DENIED
-    coreWidgetResult.fold((l) {
+    final res = await _coreWidget.initSession(); // SUCCESS/DENIED
+    res.fold((l) {
       setState(() {
         _message = l.toString();
       });
